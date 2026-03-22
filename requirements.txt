@@ -6,12 +6,16 @@ charset-normalizer==3.4.4
 curl_cffi==0.13.0
 Django==6.0.2
 frozendict==2.4.7
+gunicorn==25.1.0
 idna==3.11
 multitasking==0.0.12
+narwhals==2.17.0
 numpy==2.4.2
+packaging==26.0
 pandas==3.0.1
 peewee==4.0.0
 platformdirs==4.9.2
+plotly==6.6.0
 protobuf==7.34.0
 pyarrow==23.0.1
 pycparser==3.0

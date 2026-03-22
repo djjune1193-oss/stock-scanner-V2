@@ -270,12 +270,7 @@
 
   <!-- ===== ACTIONS ===== -->
   <div class="actions">
-    <form method="post" action="{% url 'refresh_scanner' %}">
-      {% csrf_token %}
-      <button type="submit" class="btn btn-primary">
-        🔄 Refresh Scanner
-      </button>
-    </form>
+   
 
     <a href="{% url 'documentation' %}" class="btn btn-link">Tool Guide</a>
     <a href="{% url 'sector_chart' %}" class="btn btn-link">Sector Trend</a>

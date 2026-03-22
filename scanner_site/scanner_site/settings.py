@@ -14,7 +14,8 @@ from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
+DATA_DIR = BASE_DIR / "data"
+DATA_DIR.mkdir(parents=True, exist_ok=True)  # ensure it exists
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
@@ -23,9 +24,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-7@0#!8i_10(*@2bm9fbsf(vsn-!z74%*ypo0vaf!iz1yd=1vif'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['swingtradesingh.com','www.swingtradesingh.com','146.190.147.47']
 
 
 # Application definition
@@ -38,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'scanner_dashboard',
+    'django_crontab'
 ]
 
 MIDDLEWARE = [
@@ -50,7 +52,30 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+
+CRONJOBS = [
+    ('45 9 * * 1-5', 'scanner.tasks.run_scanner_logic'),        # 9:45 AM
+    ('*/15 10-15 * * 1-5', 'scanner.tasks.run_scanner_logic'),  # every 15 mins 10:00–3:45
+    ('0,15 16 * * 1-5', 'scanner.tasks.run_scanner_logic'),     # 4:00 and 4:15 PM
+]
+
+
+FULL_HISTORY_FILE = DATA_DIR / "full_history.parquet"
+ALL_DATA_FILE = DATA_DIR / "all_data.parquet"
+DOUBLE_BOTTOM_FILE = DATA_DIR / "double_bottom_signals.parquet"
+
+# Optional: log file for cron job output
+CRON_LOG_FILE = Path("/root/cronjob.log")  # ensure cron writes here
+
+
+
+
+
 ROOT_URLCONF = 'scanner_site.urls'
+
+
+
+
 
 TEMPLATES = [
     {
@@ -116,3 +141,4 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / "staticfiles"
